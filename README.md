@@ -1,6 +1,6 @@
 # finanzas-prevision-eda
 
-El conjunto de datos **** proporciona una simulacion bastante realista del comportamiento de las finanzas personales durante un periodo de varios años, para 3000 usuarios.
+El conjunto de datos **Personal Finance Tracker Dataset** proporciona una simulacion bastante realista del comportamiento de las finanzas personales durante un periodo de varios años, para 3000 usuarios.
 
 Cada registro representa la instantánea mensual de un usuario, ingresos, gastos, comportamiento de ahorro, perfil crediticio, categorías de gastos y niveles de estrés financiero.
 
