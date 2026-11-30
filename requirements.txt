@@ -1,0 +1,19 @@
+# --- Datos ---
+pandas
+numpy
+
+# --- Visualización ---
+matplotlib
+seaborn
+
+# --- Series de tiempo, agrupamiento y pronóstico ---
+statsmodels
+scikit-learn
+
+
+# --- Utilidades ---
+kaggle
+
+# --- Notebooks ---
+jupyterlab
+ipykernel
