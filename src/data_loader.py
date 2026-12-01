@@ -10,19 +10,22 @@ from src.config import RAW_DATA, PROCESSED_DATA
 RAW_DATA_PATH = RAW_DATA / "personal_finance_tracker_dataset.csv"
 
 # Carga de datos
-def load_data(path: Path = RAW_DATA_PATH) -> pd.DataFrame:
+def load_data(path: Path | str = RAW_DATA_PATH, parse_dates: list[str] | None = None) -> pd.DataFrame:
     """
     Carga los datos desde un archivo CSV y devuelve un DataFrame de pandas.
 
     Args:
-        path (Path): Ruta al archivo CSV. Por defecto, se utiliza RAW_DATA_PATH.
+        path (Path | str): Ruta al archivo CSV. Por defecto, RAW_DATA_PATH.
+        parse_dates (list[str] | None): Columnas a convertir a tipo datetime.
 
     Returns:
-        pd.DataFrame: DataFrame que contiene los datos cargados.
+        pd.DataFrame: DataFrame con los datos cargados.
+
+    Raises:
+        FileNotFoundError: Si el archivo no existe en la ruta especificada.
     """
-    try:
-        data = pd.read_csv(path)
-        return data
-    except FileNotFoundError:
-        print(f"El archivo {path} no se encontró.")
-        return pd.DataFrame()  # Devuelve un DataFrame vacío si no se encuentra el archivo
+    file_path = Path(path)
+    if not file_path.exists():
+        raise FileNotFoundError(f"No se encontró el archivo de datos en: {file_path}")
+
+    return pd.read_csv(file_path, parse_dates=parse_dates)
