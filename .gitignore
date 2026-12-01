@@ -20,3 +20,15 @@ data/processed/*
 .env.local
 .env.*.local
 *.env
+
+# Empaquetado de Python
+*.egg-info/
+build/
+dist/
+
+# Python Cache & Bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
