@@ -18,10 +18,14 @@ Cada fila es una observación financiera de un usuario en una fecha, incluyendo 
 * El estrés financiero casi no se relaciona con las variables numéricas.
 * El dataset es sintético y varias de sus columnas no son coherentes entre sí.
 
+## Modelo
+
+Una regresión logística predice si se cumplirá la meta de ahorro: *average precision* de 0.64 en prueba, frente a 0.09 de la línea base. Detecta al 86% de quienes cumplen, con 32% de precisión.
+
 ## Cómo ejecutar
 
 1. Descargar el [dataset](https://www.kaggle.com/datasets/khushikyad001/personal-finance-tracker-dataset) en `data/raw/`.
 2. Instalar las dependencias con `pip install -r requirements.txt` y el proyecto con `pip install -e .`
-3. Ejecutar los notebooks en orden: el `01` genera los datos limpios que usa el `02`.
+3. Ejecutar los notebooks en orden: el `01` genera los datos limpios que usan el `02` y el `03`.
 
 Más detalle en [docs](docs/).
