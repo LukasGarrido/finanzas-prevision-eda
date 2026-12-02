@@ -78,7 +78,8 @@ def figura_tiempo(data: pd.DataFrame) -> None:
     guardar("tiempo")
 
 
-def figuras_modelo(data: pd.DataFrame) -> None:
+def figuras_modelo(data: pd.DataFrame) -> pd.Series:
+    """Genera la matriz de confusión y la importancia, y devuelve esta última."""
     X, y, grupos = preparar_datos(data)
     X_train, X_test, y_train, y_test, _ = separar(X, y, grupos)
     modelo = Pipeline([
@@ -106,6 +107,37 @@ def figuras_modelo(data: pd.DataFrame) -> None:
     serie.plot(kind="barh", figsize=(8, 4))
     plt.xlabel("Caída de average precision")
     guardar("importancia")
+    return serie
+
+
+def figura_resumen(data: pd.DataFrame, importancia: pd.Series) -> None:
+    """Los tres gráficos principales en una sola imagen, para el README."""
+    figura, ejes = plt.subplot_mosaic([["meta", "estres"], ["importancia", "importancia"]], figsize=(10, 7))
+
+    metas = data["savings_goal_met"].map({0: "No", 1: "Sí"}).value_counts(normalize=True) * 100
+    barras = ejes["meta"].bar(metas.index, metas.values)
+    ejes["meta"].bar_label(barras, fmt="%.0f%%")
+    ejes["meta"].set_title("Pocos cumplen la meta de ahorro")
+    ejes["meta"].set_ylabel("% de registros")
+    ejes["meta"].set_ylim(0, 105)
+
+    alto = data["financial_stress_level"].eq("High").groupby(data["financial_scenario"].map(ESCENARIOS)).mean() * 100
+    barras = ejes["estres"].bar(alto.index, alto.values)
+    ejes["estres"].bar_label(barras, fmt="%.1f%%")
+    ejes["estres"].set_title("El estrés alto casi no cambia por escenario")
+    ejes["estres"].set_ylabel("% con estrés alto")
+    ejes["estres"].set_ylim(0, 30)
+
+    principales = importancia.nlargest(4).sort_values()
+    ejes["importancia"].barh(principales.index, principales.values)
+    ejes["importancia"].set_title("El ingreso es lo que más pesa en la predicción de la meta")
+    ejes["importancia"].set_xlabel("Caída de average precision")
+
+    for eje in ejes.values():
+        eje.spines[["top", "right"]].set_visible(False)
+    figura.tight_layout(h_pad=3, w_pad=3)
+    figura.savefig(SALIDA / "resumen.png", dpi=110)
+    plt.close(figura)
 
 
 def main() -> None:
@@ -115,7 +147,8 @@ def main() -> None:
     figura_distribuciones(data)
     figura_estres(data)
     figura_tiempo(data)
-    figuras_modelo(data)
+    importancia = figuras_modelo(data)
+    figura_resumen(data, importancia)
     print(f"Gráficos guardados en {SALIDA}")
 
 

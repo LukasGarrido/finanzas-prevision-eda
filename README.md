@@ -11,6 +11,8 @@ Análisis exploratorio y predictivo basado en el **Personal Finance Tracker Data
 
 Cada fila es una observación financiera de un usuario en una fecha, incluyendo ingresos, desglose de gastos, hábitos de ahorro, historial crediticio y nivel de estrés económico. El estudio evalúa cómo varían estos indicadores bajo tres escenarios: **normal**, **inflación** y **recesión**.
 
+![Resumen: cumplimiento de la meta de ahorro, estrés alto por escenario y variables más influyentes](docs/img/resumen.png)
+
 ## Hallazgos del análisis exploratorio
 
 * Solo el 9% de los registros cumple la meta de ahorro.
