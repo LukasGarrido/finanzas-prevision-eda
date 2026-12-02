@@ -28,4 +28,4 @@ Una regresión logística predice si se cumplirá la meta de ahorro: *average pr
 2. Con Python 3.12 o superior, instalar las dependencias con `pip install -r requirements.txt` y el proyecto con `pip install -e .`
 3. Ejecutar los notebooks en orden: el `01` genera los datos limpios que usan el `02` y el `03`.
 
-Ver las [conclusiones](docs/05_conclusiones.md) y el resto de la [documentación](docs/).
+Ver el [informe de resultados](docs/06_informe.md), las [conclusiones](docs/05_conclusiones.md) y el resto de la [documentación](docs/).

@@ -22,7 +22,7 @@ Solo el 9% de los registros cumple la meta. Una regresión logística permite an
 | Métrica (prueba) | Modelo | Línea base |
 | :--- | :--- | :--- |
 | Average precision | 0.64 | 0.09 |
-| Balanced accuracy | 0.84 | 0.50 |
+| Balanced accuracy | 0.83 | 0.50 |
 
 El modelo detecta al 86% de quienes cumplen la meta, pero solo acierta el 32% de las veces que predice que se cumplirá. Sirve como filtro inicial, no como confirmación. Las variables que más influyen son el ingreso mensual, la meta en relación con el ingreso y el monto de la meta.
 
