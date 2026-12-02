@@ -29,5 +29,14 @@
 
 ---
 
+## Calidad de los datos
 
+Resultados de `notebooks/01_data_audit.ipynb`:
 
+* Sin nulos ni filas duplicadas.
+* 944 usuarios únicos, con entre 1 y 11 registros cada uno. Hay 72 repeticiones de usuario y fecha con valores distintos.
+* `actual_savings` y `savings_goal_met` son coherentes con ingresos, gastos y meta.
+* `monthly_expense_total`, `savings_rate` y `debt_to_income_ratio` no se pueden reconstruir a partir de las otras columnas.
+* `cash_flow_status` no refleja la diferencia entre ingresos y gastos.
+
+El dataset limpio se guarda en `data/processed/finanzas_limpio.csv`.

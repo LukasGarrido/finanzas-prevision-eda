@@ -16,7 +16,7 @@ def load_data(path: Path | str = RAW_DATA_PATH, parse_dates: list[str] | None = 
 
     Args:
         path (Path | str): Ruta al archivo CSV. Por defecto, RAW_DATA_PATH.
-        parse_dates (list[str] | None): Columnas a convertir a tipo datetime.
+        parse_dates (list[str] | None): Columnas a convertir a tipo datetime. Si es None, se convierte "date".
 
     Returns:
         pd.DataFrame: DataFrame con los datos cargados.
@@ -27,5 +27,8 @@ def load_data(path: Path | str = RAW_DATA_PATH, parse_dates: list[str] | None = 
     file_path = Path(path)
     if not file_path.exists():
         raise FileNotFoundError(f"No se encontró el archivo de datos en: {file_path}")
+    
+    if parse_dates is None:
+        parse_dates = ["date"]
 
     return pd.read_csv(file_path, parse_dates=parse_dates)
