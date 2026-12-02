@@ -1,19 +1,17 @@
+# Probado con Python 3.13
+
 # --- Datos ---
-pandas
-numpy
+pandas==3.1.2
+numpy==2.5.5
 
 # --- Visualización ---
-matplotlib
-seaborn
+matplotlib==3.11.2
+seaborn==0.13.2
 
-# --- Series de tiempo, agrupamiento y pronóstico ---
-statsmodels
-scikit-learn
-
-
-# --- Utilidades ---
-kaggle
+# --- Estadística y modelado ---
+scipy==1.18.1
+scikit-learn==1.9.1
 
 # --- Notebooks ---
-jupyterlab
-ipykernel
+jupyterlab==4.6.6
+ipykernel==7.4.0

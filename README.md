@@ -25,7 +25,7 @@ Una regresión logística predice si se cumplirá la meta de ahorro: *average pr
 ## Cómo ejecutar
 
 1. Descargar el [dataset](https://www.kaggle.com/datasets/khushikyad001/personal-finance-tracker-dataset) en `data/raw/`.
-2. Instalar las dependencias con `pip install -r requirements.txt` y el proyecto con `pip install -e .`
+2. Con Python 3.12 o superior, instalar las dependencias con `pip install -r requirements.txt` y el proyecto con `pip install -e .`
 3. Ejecutar los notebooks en orden: el `01` genera los datos limpios que usan el `02` y el `03`.
 
-Más detalle en [docs](docs/).
+Ver las [conclusiones](docs/05_conclusiones.md) y el resto de la [documentación](docs/).
