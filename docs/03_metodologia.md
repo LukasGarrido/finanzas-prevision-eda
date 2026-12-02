@@ -9,11 +9,9 @@
 
 ## Fases y criterio de cierre
 
-## Metodología y Fases del Proyecto
-
 | Fase | ¿Qué se hace? | Criterio de cierre |
 | :--- | :--- | :--- |
-| **1. Limpieza y Auditoría** | Revisar tipos de datos, nulos, duplicados y comprobar que las fórmulas financieras cuadren (ej. ingresos vs. gastos y ahorro). | Dataset limpio y sin inconsistencias matemáticas listo para analizar. |
+| **1. Limpieza y Auditoría** | Revisar tipos de datos, nulos, duplicados y comprobar que las fórmulas financieras cuadren (ej. ingresos vs. gastos y ahorro). | Dataset listo para analizar, con las inconsistencias matemáticas resueltas o documentadas. |
 | **2. Exploración (EDA)** | Analizar distribuciones, correlaciones y comportamientos según el tipo de ingreso y escenario económico. | Tener claros los patrones principales de gasto, deuda y estrés financiero con sus gráficos. |
 | **3. Preparación de Datos** | Crear métricas útiles (como meses de cobertura del fondo de emergencia) y eliminar variables que generen *data leakage*. | Variables transformadas y listas para alimentar los modelos sin sesgos. |
 | **4. Modelado** | Entrenar y comparar algoritmos para predecir el nivel de estrés financiero o el cumplimiento de metas de ahorro. | Modelo validado que supere una línea base simple, con métricas claras. |
@@ -22,8 +20,6 @@
 ---
 
 ## Herramientas
-
-## Stack Tecnológico y Herramientas
 
 | Categoría | Herramienta | Propósito en el Proyecto |
 | :--- | :--- | :--- |

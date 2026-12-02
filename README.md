@@ -9,8 +9,19 @@
 
 Análisis exploratorio y predictivo basado en el **Personal Finance Tracker Dataset**, una simulación multianual de finanzas personales con 3,000 registros de 944 usuarios.
 
-Cada fila es una observación financiera de un usuario en una fecha, incluyendo ingresos, desglose de gastos, hábitos de ahorro, historial crediticio y nivel de estrés económico. El estudio evalúa cómo varían estos indicadores bajo tres contextos macroeconómicos:
+Cada fila es una observación financiera de un usuario en una fecha, incluyendo ingresos, desglose de gastos, hábitos de ahorro, historial crediticio y nivel de estrés económico. El estudio evalúa cómo varían estos indicadores bajo tres escenarios: **normal**, **inflación** y **recesión**.
 
-* **Normal:** Flujo de caja y comportamiento financiero estable.
-* **Inflación:** Alza en los costos de vida, mayor estrés financiero y caída en el ahorro.
-* **Recesión:** Contracción de ingresos, aumento del endeudamiento y mayor incidencia de anomalías o fraude.
+## Hallazgos del análisis exploratorio
+
+* Solo el 9% de los registros cumple la meta de ahorro.
+* Los escenarios económicos no muestran diferencias claras.
+* El estrés financiero casi no se relaciona con las variables numéricas.
+* El dataset es sintético y varias de sus columnas no son coherentes entre sí.
+
+## Cómo ejecutar
+
+1. Descargar el [dataset](https://www.kaggle.com/datasets/khushikyad001/personal-finance-tracker-dataset) en `data/raw/`.
+2. Instalar las dependencias con `pip install -r requirements.txt` y el proyecto con `pip install -e .`
+3. Ejecutar los notebooks en orden: el `01` genera los datos limpios que usa el `02`.
+
+Más detalle en [docs](docs/).
