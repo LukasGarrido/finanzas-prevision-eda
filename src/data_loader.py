@@ -8,6 +8,7 @@ import pandas as pd
 from src.config import RAW_DATA, PROCESSED_DATA
 
 RAW_DATA_PATH = RAW_DATA / "personal_finance_tracker_dataset.csv"
+CLEAN_DATA_PATH = PROCESSED_DATA / "finanzas_limpio.csv"
 
 # Carga de datos
 def load_data(path: Path | str = RAW_DATA_PATH, parse_dates: list[str] | None = None) -> pd.DataFrame:
@@ -32,3 +33,9 @@ def load_data(path: Path | str = RAW_DATA_PATH, parse_dates: list[str] | None = 
         parse_dates = ["date"]
 
     return pd.read_csv(file_path, parse_dates=parse_dates)
+
+
+def load_clean_data() -> pd.DataFrame:
+    """Carga el dataset limpio generado en la fase 1 (notebooks/01_data_audit.ipynb)."""
+    return load_data(CLEAN_DATA_PATH)
+
